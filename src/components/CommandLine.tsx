@@ -138,22 +138,30 @@ const CommandLine: React.FC = () => {
         {/* Input line */}
         <form onSubmit={handleSubmit} className={`flex items-center ${isMobile ? 'sticky bottom-0 bg-black py-2' : ''}`}>
           <span className="text-green-400 mr-2">{'>'}</span>
-          <input
-            ref={inputRef}
-            type="text"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            className={`bg-transparent text-green-400 outline-none flex-1 font-mono ${isMobile ? 'text-base' : ''}`}
-            autoComplete="off"
-            spellCheck="false"
-            autoCapitalize="off"
-            autoCorrect="off"
-            inputMode="text"
-            style={{ fontSize: isMobile ? '16px' : 'inherit' }}
-          />
-          <span className={`text-green-400 ml-1 ${showCursor ? 'opacity-100' : 'opacity-0'}`}>
-            █
-          </span>
+          <div className="flex-1 relative">
+            <input
+              ref={inputRef}
+              type="text"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              className={`bg-transparent text-green-400 outline-none w-full font-mono ${isMobile ? 'text-base' : ''}`}
+              autoComplete="off"
+              spellCheck="false"
+              autoCapitalize="off"
+              autoCorrect="off"
+              inputMode="text"
+              style={{ fontSize: isMobile ? '16px' : 'inherit' }}
+            />
+            <span 
+              className={`absolute top-0 text-green-400 font-mono ${showCursor ? 'opacity-100' : 'opacity-0'} ${isMobile ? 'text-base' : ''}`}
+              style={{ 
+                left: `${input.length * (isMobile ? 9.6 : 8.4)}px`,
+                fontSize: isMobile ? '16px' : 'inherit'
+              }}
+            >
+              █
+            </span>
+          </div>
         </form>
 
         {/* Status line */}
