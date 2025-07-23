@@ -37,10 +37,21 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ onAnimationComplete }) => {
       drops[i] = Math.random() * -100;
     }
 
-    let animationId: number;
-    let startTime = Date.now();
+    const startTime = Date.now();
+    const animationDuration = window.innerWidth <= 768 ? 3000 : 4000;
 
     const draw = () => {
+      if (isStoppedRef.current) {
+        return;
+      }
+
+      // Check if animation should complete
+      if (Date.now() - startTime > animationDuration) {
+        isStoppedRef.current = true;
+        onAnimationComplete();
+        return;
+      }
+
       // Fade effect
       ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -72,20 +83,7 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ onAnimationComplete }) => {
         drops[i]++;
       }
 
-      // Stop animation after 3 seconds on mobile, 4 seconds on desktop
-      const animationDuration = window.innerWidth <= 768 ? 3000 : 4000;
-      if (Date.now() - startTime > animationDuration) {
-        onAnimationComplete();
-        return;
-      }
-      
-      // Check if animation should be stopped
-      if (isStoppedRef.current) {
-        return;
-      }
-
-      animationId = requestAnimationFrame(draw);
-      animationRef.current = animationId;
+      animationRef.current = requestAnimationFrame(draw);
     };
 
     draw();
@@ -95,7 +93,6 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ onAnimationComplete }) => {
       if (animationRef.current) {
         cancelAnimationFrame(animationRef.current);
       }
-      cancelAnimationFrame(animationId);
       window.removeEventListener('resize', resizeCanvas);
     };
   }, [onAnimationComplete]);
