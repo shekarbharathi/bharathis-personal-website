@@ -50,7 +50,7 @@ const CommandLine: React.FC<CommandLineProps> = ({ onRainCommand }) => {
       '  neo - About Bharathi Shekar',
       '  patents - Patent portfolio',
       '  clear - Clear the screen',
-      '  rain - Play matrix rain animation',
+      '  reboot - Reboot the matrix system',
       ''
     ],
     neo: [
@@ -68,7 +68,7 @@ const CommandLine: React.FC<CommandLineProps> = ({ onRainCommand }) => {
       ''
     ],
     clear: [],
-    rain: []
+    reboot: []
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -80,9 +80,9 @@ const CommandLine: React.FC<CommandLineProps> = ({ onRainCommand }) => {
     
     if (command === 'clear') {
       setOutput(['MATRIX COMMAND INTERFACE v2.0', 'Type "help" for available commands.', '']);
-    } else if (command === 'rain') {
-      setOutput([...newOutput, 'Initializing matrix rain sequence...', '']);
-      // Trigger rain animation after a short delay
+    } else if (command === 'reboot') {
+      setOutput([...newOutput, 'Rebooting matrix system...', '']);
+      // Trigger reboot animation after a short delay
       setTimeout(() => {
         onRainCommand?.();
       }, 500);
