@@ -74,27 +74,24 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ onAnimationComplete }) => {
 
       // Check if animation should complete
       const elapsed = Date.now() - startTime;
-      if (!completedRef.current && elapsed > animationDuration) {
+      if (elapsed > animationDuration && !completedRef.current) {
         completedRef.current = true;
-        if (animationRef.current) {
-          cancelAnimationFrame(animationRef.current);
-        }
-        setTimeout(() => {
-          onAnimationComplete();
-        }, 100);
+        cancelAnimationFrame(animationRef.current!);
+        onAnimationComplete();
         return;
       }
 
       animationRef.current = requestAnimationFrame(draw);
     };
 
-    draw();
+    // Start the animation
+    animationRef.current = requestAnimationFrame(draw);
 
     return () => {
-      completedRef.current = true;
       if (animationRef.current) {
         cancelAnimationFrame(animationRef.current);
       }
+      completedRef.current = true;
       window.removeEventListener('resize', resizeCanvas);
     };
   }, [onAnimationComplete]);
