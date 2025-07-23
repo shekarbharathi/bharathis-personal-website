@@ -41,11 +41,6 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ onAnimationComplete }) => {
     let startTime = Date.now();
 
     const draw = () => {
-      // Check if animation should be stopped
-      if (isStoppedRef.current) {
-        return;
-      }
-
       // Fade effect
       ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -80,9 +75,12 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ onAnimationComplete }) => {
       // Stop animation after 3 seconds on mobile, 4 seconds on desktop
       const animationDuration = window.innerWidth <= 768 ? 3000 : 4000;
       if (Date.now() - startTime > animationDuration) {
-        isStoppedRef.current = true;
-        cancelAnimationFrame(animationId);
         onAnimationComplete();
+        return;
+      }
+      
+      // Check if animation should be stopped
+      if (isStoppedRef.current) {
         return;
       }
 
