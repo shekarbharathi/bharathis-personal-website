@@ -11,7 +11,7 @@ function App() {
     // Wait for fade out to complete before showing command line
     setTimeout(() => {
       setShowCommandLine(true);
-    }, 1000);
+    }, 700);
   };
 
   return (
