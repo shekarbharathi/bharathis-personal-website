@@ -8,6 +8,7 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ onAnimationComplete }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const animationRef = useRef<number>();
   const startTimeRef = useRef<number>(Date.now());
+  const [opacity, setOpacity] = useState(1);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -38,10 +39,18 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ onAnimationComplete }) => {
     }
 
     const animationDuration = window.innerWidth <= 768 ? 3000 : 4000;
+    const fadeStartTime = animationDuration - 1000; // Start fading 1 second before end
 
     const draw = () => {
       const currentTime = Date.now();
       const elapsed = currentTime - startTimeRef.current;
+
+      // Handle fade out
+      if (elapsed >= fadeStartTime) {
+        const fadeProgress = (elapsed - fadeStartTime) / 1000; // 1 second fade
+        const newOpacity = Math.max(0, 1 - fadeProgress);
+        setOpacity(newOpacity);
+      }
 
       // Check if animation should complete
       if (elapsed >= animationDuration) {
@@ -100,7 +109,8 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ onAnimationComplete }) => {
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 bg-black z-50"
+      className="fixed inset-0 bg-black z-50 transition-opacity duration-1000"
+      style={{ opacity }}
       style={{ display: 'block' }}
     />
   );
