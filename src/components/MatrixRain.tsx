@@ -7,7 +7,7 @@ interface MatrixRainProps {
 const MatrixRain: React.FC<MatrixRainProps> = ({ onAnimationComplete }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const animationRef = useRef<number>();
-  const completedRef = useRef(false);
+  const startTimeRef = useRef<number>(Date.now());
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -24,7 +24,7 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ onAnimationComplete }) => {
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);
 
-    // Matrix characters - mix of numbers, letters, and katakana
+    // Matrix characters
     const chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZアイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
     const charArray = chars.split('');
 
@@ -37,10 +37,21 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ onAnimationComplete }) => {
       drops[i] = Math.random() * -100;
     }
 
-    const startTime = Date.now();
     const animationDuration = window.innerWidth <= 768 ? 3000 : 4000;
 
     const draw = () => {
+      const currentTime = Date.now();
+      const elapsed = currentTime - startTimeRef.current;
+
+      // Check if animation should complete
+      if (elapsed >= animationDuration) {
+        if (animationRef.current) {
+          cancelAnimationFrame(animationRef.current);
+        }
+        onAnimationComplete();
+        return;
+      }
+
       // Fade effect
       ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -56,7 +67,7 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ onAnimationComplete }) => {
         ctx.fillStyle = '#00ff00';
         ctx.fillText(char, i * fontSize, drops[i] * fontSize);
 
-        // Add trailing effect with different opacities
+        // Add trailing effect
         for (let j = 1; j < 8; j++) {
           if (drops[i] - j > 0) {
             ctx.fillStyle = `rgba(0, 255, 0, ${0.8 - j * 0.1})`;
@@ -72,15 +83,6 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ onAnimationComplete }) => {
         drops[i]++;
       }
 
-      // Check if animation should complete
-      const elapsed = Date.now() - startTime;
-      if (elapsed > animationDuration && !completedRef.current) {
-        completedRef.current = true;
-        cancelAnimationFrame(animationRef.current!);
-        onAnimationComplete();
-        return;
-      }
-
       animationRef.current = requestAnimationFrame(draw);
     };
 
@@ -91,7 +93,6 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ onAnimationComplete }) => {
       if (animationRef.current) {
         cancelAnimationFrame(animationRef.current);
       }
-      completedRef.current = true;
       window.removeEventListener('resize', resizeCanvas);
     };
   }, [onAnimationComplete]);
