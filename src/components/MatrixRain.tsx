@@ -7,7 +7,7 @@ interface MatrixRainProps {
 const MatrixRain: React.FC<MatrixRainProps> = ({ onAnimationComplete }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const animationRef = useRef<number>();
-  const isStoppedRef = useRef(false);
+  const completedRef = useRef(false);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -42,8 +42,8 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ onAnimationComplete }) => {
 
     const draw = () => {
       // Check if animation should complete
-      if (Date.now() - startTime > animationDuration) {
-        isStoppedRef.current = true;
+      if (!completedRef.current && Date.now() - startTime > animationDuration) {
+        completedRef.current = true;
         if (animationRef.current) {
           cancelAnimationFrame(animationRef.current);
         }
@@ -51,7 +51,8 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ onAnimationComplete }) => {
         return;
       }
 
-      if (isStoppedRef.current) {
+      // Don't continue if already completed
+      if (completedRef.current) {
         return;
       }
 
@@ -92,7 +93,7 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ onAnimationComplete }) => {
     draw();
 
     return () => {
-      isStoppedRef.current = true;
+      completedRef.current = true;
       if (animationRef.current) {
         cancelAnimationFrame(animationRef.current);
       }
