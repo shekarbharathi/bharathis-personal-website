@@ -2,15 +2,20 @@ import React, { useEffect, useRef, useState } from 'react';
 
 interface MatrixRainProps {
   onAnimationComplete: () => void;
+  duration?: number;
 }
 
-const MatrixRain: React.FC<MatrixRainProps> = ({ onAnimationComplete }) => {
+const MatrixRain: React.FC<MatrixRainProps> = ({ onAnimationComplete, duration }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const animationRef = useRef<number>();
   const startTimeRef = useRef<number>(Date.now());
   const [opacity, setOpacity] = useState(1);
 
   useEffect(() => {
+    // Reset start time when component mounts
+    startTimeRef.current = Date.now();
+    setOpacity(1);
+    
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -38,7 +43,7 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ onAnimationComplete }) => {
       drops[i] = Math.random() * -100;
     }
 
-    const animationDuration = window.innerWidth <= 768 ? 3000 : 4000;
+    const animationDuration = duration || (window.innerWidth <= 768 ? 3000 : 4000);
     const fadeStartTime = animationDuration - 700; // Start fading 0.7 seconds before end
 
     const draw = () => {
@@ -106,7 +111,7 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ onAnimationComplete }) => {
       }
       window.removeEventListener('resize', resizeCanvas);
     };
-  }, [onAnimationComplete]);
+  }, [onAnimationComplete, duration]);
 
   return (
     <canvas

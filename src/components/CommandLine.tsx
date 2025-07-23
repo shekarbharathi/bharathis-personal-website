@@ -1,6 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 
-const CommandLine: React.FC = () => {
+interface CommandLineProps {
+  onRainCommand?: () => void;
+}
+
+const CommandLine: React.FC<CommandLineProps> = ({ onRainCommand }) => {
   const [input, setInput] = useState('');
   const [output, setOutput] = useState<string[]>([
     'MATRIX COMMAND INTERFACE v2.0',
@@ -46,6 +50,7 @@ const CommandLine: React.FC = () => {
       '  neo - About Bharathi Shekar',
       '  patents - Patent portfolio',
       '  clear - Clear the screen',
+      '  rain - Play matrix rain animation',
       ''
     ],
     neo: [
@@ -62,7 +67,8 @@ const CommandLine: React.FC = () => {
       '- 4 defensive publications spanning search listings, advertisements, user location, social circle.',
       ''
     ],
-    clear: []
+    clear: [],
+    rain: []
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -74,6 +80,12 @@ const CommandLine: React.FC = () => {
     
     if (command === 'clear') {
       setOutput(['MATRIX COMMAND INTERFACE v2.0', 'Type "help" for available commands.', '']);
+    } else if (command === 'rain') {
+      setOutput([...newOutput, 'Initializing matrix rain sequence...', '']);
+      // Trigger rain animation after a short delay
+      setTimeout(() => {
+        onRainCommand?.();
+      }, 500);
     } else if (commands[command as keyof typeof commands]) {
       setOutput([...newOutput, ...commands[command as keyof typeof commands]]);
     } else if (command === '') {
