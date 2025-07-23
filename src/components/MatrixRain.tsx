@@ -41,21 +41,6 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ onAnimationComplete }) => {
     const animationDuration = window.innerWidth <= 768 ? 3000 : 4000;
 
     const draw = () => {
-      // Check if animation should complete
-      if (!completedRef.current && Date.now() - startTime > animationDuration) {
-        completedRef.current = true;
-        if (animationRef.current) {
-          cancelAnimationFrame(animationRef.current);
-        }
-        onAnimationComplete();
-        return;
-      }
-
-      // Don't continue if already completed
-      if (completedRef.current) {
-        return;
-      }
-
       // Fade effect
       ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -85,6 +70,16 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ onAnimationComplete }) => {
           drops[i] = 0;
         }
         drops[i]++;
+      }
+
+      // Check if animation should complete
+      if (!completedRef.current && Date.now() - startTime > animationDuration) {
+        completedRef.current = true;
+        if (animationRef.current) {
+          cancelAnimationFrame(animationRef.current);
+        }
+        onAnimationComplete();
+        return;
       }
 
       animationRef.current = requestAnimationFrame(draw);
