@@ -41,14 +41,17 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ onAnimationComplete }) => {
     const animationDuration = window.innerWidth <= 768 ? 3000 : 4000;
 
     const draw = () => {
-      if (isStoppedRef.current) {
-        return;
-      }
-
       // Check if animation should complete
       if (Date.now() - startTime > animationDuration) {
         isStoppedRef.current = true;
+        if (animationRef.current) {
+          cancelAnimationFrame(animationRef.current);
+        }
         onAnimationComplete();
+        return;
+      }
+
+      if (isStoppedRef.current) {
         return;
       }
 
