@@ -26,7 +26,7 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ onAnimationComplete }) => {
     const chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZアイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
     const charArray = chars.split('');
 
-    const fontSize = 14;
+    const fontSize = window.innerWidth <= 768 ? 12 : 14;
     const columns = Math.floor(canvas.width / fontSize);
     const drops: number[] = [];
 
@@ -70,8 +70,9 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ onAnimationComplete }) => {
         drops[i]++;
       }
 
-      // Stop animation after 4 seconds
-      if (Date.now() - startTime > 4000) {
+      // Stop animation after 3 seconds on mobile, 4 seconds on desktop
+      const animationDuration = window.innerWidth <= 768 ? 3000 : 4000;
+      if (Date.now() - startTime > animationDuration) {
         cancelAnimationFrame(animationId);
         onAnimationComplete();
         return;

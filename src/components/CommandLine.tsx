@@ -8,7 +8,18 @@ const CommandLine: React.FC = () => {
     ''
   ]);
   const [showCursor, setShowCursor] = useState(true);
+  const [isMobile, setIsMobile] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  // Detect mobile device
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768 || 'ontouchstart' in window);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   // Blinking cursor effect
   useEffect(() => {
@@ -20,7 +31,12 @@ const CommandLine: React.FC = () => {
 
   // Focus input on mount
   useEffect(() => {
-    inputRef.current?.focus();
+    // Delay focus on mobile to prevent keyboard from opening immediately
+    if (isMobile) {
+      setTimeout(() => inputRef.current?.focus(), 1000);
+    } else {
+      inputRef.current?.focus();
+    }
   }, []);
 
   const commands = {
@@ -67,50 +83,73 @@ const CommandLine: React.FC = () => {
     }
     
     setInput('');
+    
+    // Scroll to bottom on mobile after command execution
+    if (isMobile) {
+      setTimeout(() => {
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+      }, 100);
+    }
   };
 
   const handleFocus = () => {
     inputRef.current?.focus();
   };
 
+  const handleTouchStart = (e: React.TouchEvent) => {
+    // Prevent zoom on double tap for mobile
+    e.preventDefault();
+    handleFocus();
+  };
   return (
     <div 
-      className="min-h-screen bg-black text-green-400 font-mono text-sm p-4 overflow-auto cursor-text"
+      className={`min-h-screen bg-black text-green-400 font-mono ${isMobile ? 'text-base p-3' : 'text-sm p-4'} overflow-auto cursor-text`}
       onClick={handleFocus}
+      onTouchStart={handleTouchStart}
+      style={{ 
+        touchAction: 'manipulation',
+        WebkitTouchCallout: 'none',
+        WebkitUserSelect: 'none',
+        userSelect: 'none'
+      }}
     >
-      <div className="max-w-4xl mx-auto">
+      <div className={`${isMobile ? 'max-w-full' : 'max-w-4xl'} mx-auto`}>
         {/* Matrix-style header */}
-        <div className="mb-6 text-center">
-          <div className="text-green-400 text-xs mb-2">
-            {'█'.repeat(50)}
+        <div className={`${isMobile ? 'mb-4' : 'mb-6'} text-center`}>
+          <div className={`text-green-400 ${isMobile ? 'text-xs mb-1' : 'text-xs mb-2'}`}>
+            {'█'.repeat(isMobile ? 30 : 50)}
           </div>
-          <div className="text-green-300 text-lg font-bold tracking-wider">
+          <div className={`text-green-300 ${isMobile ? 'text-base' : 'text-lg'} font-bold tracking-wider`}>
             THE MATRIX
           </div>
-          <div className="text-green-400 text-xs mt-2">
-            {'█'.repeat(50)}
+          <div className={`text-green-400 ${isMobile ? 'text-xs mt-1' : 'text-xs mt-2'}`}>
+            {'█'.repeat(isMobile ? 30 : 50)}
           </div>
         </div>
 
         {/* Terminal output */}
-        <div className="mb-4">
+        <div className={`${isMobile ? 'mb-3' : 'mb-4'}`}>
           {output.map((line, index) => (
-            <div key={index} className="leading-relaxed" dangerouslySetInnerHTML={{ __html: line }}>
+            <div key={index} className={`${isMobile ? 'leading-normal break-words' : 'leading-relaxed'}`} dangerouslySetInnerHTML={{ __html: line }}>
             </div>
           ))}
         </div>
 
         {/* Input line */}
-        <form onSubmit={handleSubmit} className="flex items-center">
+        <form onSubmit={handleSubmit} className={`flex items-center ${isMobile ? 'sticky bottom-0 bg-black py-2' : ''}`}>
           <span className="text-green-400 mr-2">{'>'}</span>
           <input
             ref={inputRef}
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            className="bg-transparent text-green-400 outline-none flex-1 font-mono"
+            className={`bg-transparent text-green-400 outline-none flex-1 font-mono ${isMobile ? 'text-base' : ''}`}
             autoComplete="off"
             spellCheck="false"
+            autoCapitalize="off"
+            autoCorrect="off"
+            inputMode="text"
+            style={{ fontSize: isMobile ? '16px' : 'inherit' }}
           />
           <span className={`text-green-400 ml-1 ${showCursor ? 'opacity-100' : 'opacity-0'}`}>
             █
@@ -118,13 +157,20 @@ const CommandLine: React.FC = () => {
         </form>
 
         {/* Status line */}
-        <div className="mt-8 text-xs text-green-600 border-t border-green-800 pt-2">
-          <div className="flex justify-between">
+        <div className={`${isMobile ? 'mt-4' : 'mt-8'} text-xs text-green-600 border-t border-green-800 pt-2`}>
+          <div className={`${isMobile ? 'flex flex-col space-y-1' : 'flex justify-between'}`}>
             <span>STATUS: CONNECTED</span>
             <span>USER: NEO</span>
             <span>LOCATION: ZION MAINFRAME</span>
           </div>
         </div>
+        
+        {/* Mobile helper text */}
+        {isMobile && (
+          <div className="mt-4 text-xs text-green-600 text-center opacity-75">
+            Tap anywhere to focus input • Try "help" command
+          </div>
+        )}
       </div>
     </div>
   );
