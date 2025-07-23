@@ -48,6 +48,7 @@ const CommandLine: React.FC<CommandLineProps> = ({ onRainCommand }) => {
       'Available commands:',
       '  help - Show this help message',
       '  neo - About Bharathi Shekar',
+      '  side-hustles - Side projects and ventures',
       '  patents - Patent portfolio',
       '  clear - Clear the screen',
       '  reboot - Reboot the matrix system',
@@ -60,6 +61,14 @@ const CommandLine: React.FC<CommandLineProps> = ({ onRainCommand }) => {
       '  - moonlighted on a bunch of SaaS products & e-commerce services.',
       '  - many patents as an inventor.',
       '  - been a world cinema aficionado and an occasional in-house editor.',
+      ''
+    ],
+    'side-hustles': [
+      '- SameTyme was an appointment fulfilment (not booking) service in Bangalore. It scaled to 20K+ fulfilled appointments before shutting down.',
+      '- EasyMilk was a first of its kind e-commerce subscription service. It serviced 10K+ households at its peak in Hyderabad.',
+      '- ZukZukOne: TV ScreenTime awareness app using computer vision on the edge.',
+      '- Shulkam was a low cost money & material tracking system for SMBs.',
+      '- Cognibloom was a micro-learning focused online evaluation tool.',
       ''
     ],
     patents: [
