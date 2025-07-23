@@ -73,12 +73,15 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ onAnimationComplete }) => {
       }
 
       // Check if animation should complete
-      if (!completedRef.current && Date.now() - startTime > animationDuration) {
+      const elapsed = Date.now() - startTime;
+      if (!completedRef.current && elapsed > animationDuration) {
         completedRef.current = true;
         if (animationRef.current) {
           cancelAnimationFrame(animationRef.current);
         }
-        onAnimationComplete();
+        setTimeout(() => {
+          onAnimationComplete();
+        }, 100);
         return;
       }
 
