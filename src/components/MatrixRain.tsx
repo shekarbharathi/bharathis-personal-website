@@ -71,7 +71,7 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ onAnimationComplete }) => {
       }
 
       // Stop animation after 3 seconds on mobile, 4 seconds on desktop
-      const animationDuration = window.innerWidth <= 768 ? 3000 : 3000;
+      const animationDuration = window.innerWidth <= 768 ? 3000 : 4000;
       if (Date.now() - startTime > animationDuration) {
         cancelAnimationFrame(animationId);
         onAnimationComplete();
