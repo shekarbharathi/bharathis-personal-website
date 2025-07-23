@@ -39,7 +39,7 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ onAnimationComplete }) => {
     }
 
     const animationDuration = window.innerWidth <= 768 ? 3000 : 4000;
-    const fadeStartTime = animationDuration - 2000; // Start fading 2 seconds before end
+    const fadeStartTime = animationDuration - 700; // Start fading 0.7 seconds before end
 
     const draw = () => {
       const currentTime = Date.now();
@@ -47,7 +47,7 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ onAnimationComplete }) => {
 
       // Handle fade out
       if (elapsed >= fadeStartTime) {
-        const fadeProgress = (elapsed - fadeStartTime) / 2000; // 2 second fade
+        const fadeProgress = (elapsed - fadeStartTime) / 700; // 0.7 second fade
         // Use easeOut curve for smoother fade
         const easedProgress = 1 - Math.pow(1 - fadeProgress, 3);
         const newOpacity = Math.max(0, 1 - easedProgress);
