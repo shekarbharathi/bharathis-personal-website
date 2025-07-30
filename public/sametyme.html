@@ -202,6 +202,8 @@ We struggled to fulfil orders for the hardware and also maintain the hardware du
     <script>
       function handleReturnClick(e) {
         e.preventDefault();
+        // Hide the page content immediately
+        document.body.style.display = 'none';
         startMatrixRain();
       }
 
@@ -249,6 +251,7 @@ We struggled to fulfil orders for the hardware and also maintain the hardware du
           // Check if animation should complete
           if (elapsed >= animationDuration) {
             canvas.style.display = 'none';
+            // Navigate immediately without showing the page again
             window.location.href = '/#return';
             return;
           }
