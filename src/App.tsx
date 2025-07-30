@@ -3,10 +3,20 @@ import MatrixRain from './components/MatrixRain';
 import CommandLine from './components/CommandLine';
 
 function App() {
-  const [showCommandLine, setShowCommandLine] = useState(false);
+  const [showCommandLine, setShowCommandLine] = useState(() => {
+    // Check if we're returning from sametyme.html
+    return window.location.hash === '#return';
+  });
   const [fadeOut, setFadeOut] = useState(false);
   const [showRainAnimation, setShowRainAnimation] = useState(false);
   const [showSametymeRain, setShowSametymeRain] = useState(false);
+
+  // Clear the hash after checking it
+  React.useEffect(() => {
+    if (window.location.hash === '#return') {
+      window.history.replaceState(null, '', window.location.pathname);
+    }
+  }, []);
 
   const handleAnimationComplete = () => {
     setFadeOut(true);
