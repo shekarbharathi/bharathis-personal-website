@@ -58,7 +58,7 @@
 
         <!-- Navigation -->
         <div class="mb-6 text-center">
-          <a href="javascript:history.back()" class="text-green-300 underline hover:text-green-200 transition-colors">
+          <a href="#" onclick="handleReturnClick(event)" class="text-green-300 underline hover:text-green-200 transition-colors">
             ← RETURN TO MAIN TERMINAL
           </a>
         </div>
@@ -195,5 +195,101 @@ We struggled to fulfil orders for the hardware and also maintain the hardware du
         </div>
       </div>
     </div>
+
+    <!-- Matrix Rain Canvas -->
+    <canvas id="matrixCanvas" class="fixed inset-0 bg-black z-50 transition-opacity duration-1000" style="display: none; opacity: 0;"></canvas>
+
+    <script>
+      function handleReturnClick(e) {
+        e.preventDefault();
+        startMatrixRain();
+      }
+
+      function startMatrixRain() {
+        const canvas = document.getElementById('matrixCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Show canvas
+        canvas.style.display = 'block';
+        canvas.style.opacity = '1';
+        
+        // Set canvas size
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        // Matrix characters
+        const chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZアイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
+        const charArray = chars.split('');
+        
+        const fontSize = window.innerWidth <= 768 ? 12 : 14;
+        const columns = Math.floor(canvas.width / fontSize);
+        const drops = [];
+        
+        // Initialize drops
+        for (let i = 0; i < columns; i++) {
+          drops[i] = Math.random() * -100;
+        }
+        
+        const startTime = Date.now();
+        const animationDuration = 700;
+        const fadeStartTime = animationDuration - 200; // Start fading 200ms before end
+        
+        function draw() {
+          const currentTime = Date.now();
+          const elapsed = currentTime - startTime;
+          
+          // Handle fade out
+          if (elapsed >= fadeStartTime) {
+            const fadeProgress = (elapsed - fadeStartTime) / 200;
+            const easedProgress = 1 - Math.pow(1 - fadeProgress, 3);
+            const newOpacity = Math.max(0, 1 - easedProgress);
+            canvas.style.opacity = newOpacity.toString();
+          }
+          
+          // Check if animation should complete
+          if (elapsed >= animationDuration) {
+            canvas.style.display = 'none';
+            window.location.href = '/';
+            return;
+          }
+          
+          // Fade effect
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          
+          ctx.fillStyle = '#00ff00';
+          ctx.font = `${fontSize}px monospace`;
+          
+          for (let i = 0; i < drops.length; i++) {
+            // Pick random character
+            const char = charArray[Math.floor(Math.random() * charArray.length)];
+            
+            // Draw character
+            ctx.fillStyle = '#00ff00';
+            ctx.fillText(char, i * fontSize, drops[i] * fontSize);
+            
+            // Add trailing effect
+            for (let j = 1; j < 8; j++) {
+              if (drops[i] - j > 0) {
+                ctx.fillStyle = `rgba(0, 255, 0, ${0.8 - j * 0.1})`;
+                const trailChar = charArray[Math.floor(Math.random() * charArray.length)];
+                ctx.fillText(trailChar, i * fontSize, (drops[i] - j) * fontSize);
+              }
+            }
+            
+            // Reset drop when it goes off screen or randomly
+            if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+              drops[i] = 0;
+            }
+            drops[i]++;
+          }
+          
+          requestAnimationFrame(draw);
+        }
+        
+        // Start the animation
+        requestAnimationFrame(draw);
+      }
+    </script>
   </body>
 </html>
