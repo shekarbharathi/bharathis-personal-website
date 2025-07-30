@@ -73,7 +73,7 @@ const CommandLine: React.FC<CommandLineProps> = ({ onRainCommand }) => {
     ],
     patents: [
       '- <a href="https://patents.google.com/?inventor=Bharathi+Shekar" target="_blank" rel="noopener noreferrer" class="text-green-300 underline hover:text-green-200 transition-colors">17 patents</a> granted (some expired!!) spanning computer vision, user location, data analytics, social and search.',
-      '- 4 defensive publications spanning search listings, advertisements, user location, social circle.',
+      '- 4 defensive publications spanning <a href="https://priorart.ip.com/IPCOM/000214927" target="_blank" rel="noopener noreferrer" class="text-green-300 underline hover:text-green-200 transition-colors">search listings</a>, <a href="https://priorart.ip.com/IPCOM/000214394" target="_blank" rel="noopener noreferrer" class="text-green-300 underline hover:text-green-200 transition-colors">advertisements</a>, <a href="https://priorart.ip.com/IPCOM/000216663" target="_blank" rel="noopener noreferrer" class="text-green-300 underline hover:text-green-200 transition-colors">user location</a>, <a href="https://priorart.ip.com/IPCOM/000216324" target="_blank" rel="noopener noreferrer" class="text-green-300 underline hover:text-green-200 transition-colors">social circle</a>.',
       ''
     ],
     clear: [],
