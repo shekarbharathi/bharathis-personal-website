@@ -64,7 +64,7 @@ const CommandLine: React.FC<CommandLineProps> = ({ onRainCommand }) => {
       ''
     ],
     'side-hustles': [
-      '- SameTyme was an appointment fulfilment (not booking) service in Bangalore. It scaled to 20K+ fulfilled appointments before shutting down.',
+      '- <a href="/sametyme.html" target="_blank" rel="noopener noreferrer" class="text-green-300 underline hover:text-green-200 transition-colors">SameTyme</a> was an appointment fulfilment (not booking) service in Bangalore. It scaled to 20K+ fulfilled appointments before shutting down.',
       '- EasyMilk was a first of its kind e-commerce subscription service. It serviced 10K+ households at its peak in Hyderabad.',
       '- ZukZukOne: TV ScreenTime awareness app using computer vision on the edge.',
       '- Shulkam was a low cost money & material tracking system for SMBs.',
