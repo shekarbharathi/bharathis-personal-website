@@ -10,6 +10,7 @@ function App() {
   const [fadeOut, setFadeOut] = useState(false);
   const [showRainAnimation, setShowRainAnimation] = useState(false);
   const [showSametymeRain, setShowSametymeRain] = useState(false);
+  const [showEasymilkRain, setShowEasymilkRain] = useState(false);
 
   // Clear the hash after checking it
   React.useEffect(() => {
@@ -46,6 +47,16 @@ function App() {
     // Navigation will be handled by the CommandLine component
   };
 
+  const handleEasymilkNavigation = () => {
+    setShowEasymilkRain(true);
+    setShowCommandLine(false);
+  };
+
+  const handleEasymilkRainComplete = () => {
+    setShowEasymilkRain(false);
+    // Navigation will be handled by the CommandLine component
+  };
+
   return (
     <div className="relative">
       {!showCommandLine && (
@@ -63,9 +74,14 @@ function App() {
           <MatrixRain onAnimationComplete={handleSametymeRainComplete} duration={700} />
         </div>
       )}
+      {showEasymilkRain && (
+        <div className="animate-fade-in">
+          <MatrixRain onAnimationComplete={handleEasymilkRainComplete} duration={700} />
+        </div>
+      )}
       {showCommandLine && (
         <div className="animate-fade-in">
-          <CommandLine onRainCommand={handleRainCommand} onSametymeNavigation={handleSametymeNavigation} />
+          <CommandLine onRainCommand={handleRainCommand} onSametymeNavigation={handleSametymeNavigation} onEasymilkNavigation={handleEasymilkNavigation} />
         </div>
       )}
     </div>

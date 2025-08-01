@@ -3,9 +3,10 @@ import React, { useState, useEffect, useRef } from 'react';
 interface CommandLineProps {
   onRainCommand?: () => void;
   onSametymeNavigation?: () => void;
+  onEasymilkNavigation?: () => void;
 }
 
-const CommandLine: React.FC<CommandLineProps> = ({ onRainCommand, onSametymeNavigation }) => {
+const CommandLine: React.FC<CommandLineProps> = ({ onRainCommand, onSametymeNavigation, onEasymilkNavigation }) => {
   const [input, setInput] = useState('');
   const [output, setOutput] = useState<string[]>([
     'MATRIX COMMAND INTERFACE v2.0',
@@ -66,7 +67,7 @@ const CommandLine: React.FC<CommandLineProps> = ({ onRainCommand, onSametymeNavi
     ],
     'side-hustles': [
       '- <a href="#" onclick="handleSametymeClick(event)" class="text-green-300 underline hover:text-green-200 transition-colors">SameTyme</a> was an appointment fulfilment (not booking) service in Bangalore. It scaled to 20K+ fulfilled appointments before shutting down.',
-      '- EasyMilk was a first of its kind e-commerce subscription service. It serviced 10K+ households at its peak in Hyderabad.',
+      '- <a href="#" onclick="handleEasymilkClick(event)" class="text-green-300 underline hover:text-green-200 transition-colors">EasyMilk</a> was a first of its kind e-commerce subscription service. It serviced 10K+ households at its peak in Hyderabad.',
       '- ZukZukOne: TV ScreenTime awareness app using computer vision on the edge.',
       '- Shulkam was a low cost money & material tracking system for SMBs.',
       '- Cognibloom was a micro-learning focused online evaluation tool.',
@@ -93,10 +94,21 @@ const CommandLine: React.FC<CommandLineProps> = ({ onRainCommand, onSametymeNavi
       }, 700);
     };
 
+    (window as any).handleEasymilkClick = (e: Event) => {
+      e.preventDefault();
+      // Trigger matrix rain animation
+      onEasymilkNavigation?.();
+      // Navigate after animation completes
+      setTimeout(() => {
+        window.location.href = '/easymilk.html';
+      }, 700);
+    };
+
     return () => {
       delete (window as any).handleSametymeClick;
+      delete (window as any).handleEasymilkClick;
     };
-  }, [onSametymeNavigation]);
+  }, [onSametymeNavigation, onEasymilkNavigation]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
