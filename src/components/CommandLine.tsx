@@ -82,6 +82,10 @@ const CommandLine: React.FC<CommandLineProps> = ({ onRainCommand, onSametymeNavi
     ],
     movies: [
       '- <a href="https://cubicletalkies.wordpress.com/" target="_blank" rel="noopener noreferrer" class="text-green-300 underline hover:text-green-200 transition-colors">Cubicle Talkies</a> was a conversational style blog where <a href="https://www.imdb.com/name/nm7810077/" target="_blank" rel="noopener noreferrer" class="text-green-300 underline hover:text-green-200 transition-colors">Harish</a>, <a href="https://www.linkedin.com/in/karthickhariharan/" target="_blank" rel="noopener noreferrer" class="text-green-300 underline hover:text-green-200 transition-colors">Karthick</a> and Bharathi analysed movies from world cinema. See our <a href="https://cubicletalkies.wordpress.com/top-recommendations/" target="_blank" rel="noopener noreferrer" class="text-green-300 underline hover:text-green-200 transition-colors">top recommended list</a>.',
+      '<a href="https://www.youtube.com/watch?v=esyuA1g8BqU" target="_blank" rel="noopener noreferrer" class="text-green-300 underline hover:text-green-200 transition-colors">Save Power to Empower</a>: A small video that Bharathi directed, wrote and edited.',
+      '<a href="https://www.youtube.com/watch?v=u3cdIyn0s5c" target="_blank" rel="noopener noreferrer" class="text-green-300 underline hover:text-green-200 transition-colors">Suraj & Samhita’s bet</a>: An attempt at story telling using video clips from a real event.',
+      '<a href="https://www.youtube.com/watch?v=zTm8WB5-0sw" target="_blank" rel="noopener noreferrer" class="text-green-300 underline hover:text-green-200 transition-colors">Skopje, Tetovo, Ohrid</a>: An experiment in Montage style editing.',
+      '<a href="https://www.youtube.com/watch?v=DaPDuq8wUT8" target="_blank" rel="noopener noreferrer" class="text-green-300 underline hover:text-green-200 transition-colors">Leonidas, The Spartan King</a>: An experiment in Parallel Editing.',
       ''
     ],
     clear: [],
