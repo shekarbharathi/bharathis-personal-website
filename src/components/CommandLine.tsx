@@ -19,6 +19,7 @@ const CommandLine: React.FC<CommandLineProps> = ({ onRainCommand, onSametymeNavi
   const [commandHistory, setCommandHistory] = useState<string[]>([]);
   const [historyIndex, setHistoryIndex] = useState(-1);
   const inputRef = useRef<HTMLInputElement>(null);
+  const outputRef = useRef<HTMLDivElement>(null);
 
   // Detect mobile device
   useEffect(() => {
@@ -29,6 +30,17 @@ const CommandLine: React.FC<CommandLineProps> = ({ onRainCommand, onSametymeNavi
     window.addEventListener('resize', checkMobile);
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
+
+  // Auto-scroll to bottom when output changes
+  useEffect(() => {
+    if (outputRef.current) {
+      outputRef.current.scrollTop = outputRef.current.scrollHeight;
+    }
+    // Also scroll the window to bottom to ensure input is visible
+    setTimeout(() => {
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }, 50);
+  }, [output]);
 
   // Blinking cursor effect
   useEffect(() => {
@@ -170,7 +182,7 @@ const CommandLine: React.FC<CommandLineProps> = ({ onRainCommand, onSametymeNavi
     if (isMobile) {
       setTimeout(() => {
         window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
-      }, 100);
+      }, 50);
     }
   };
 
@@ -233,7 +245,7 @@ const CommandLine: React.FC<CommandLineProps> = ({ onRainCommand, onSametymeNavi
         </div>
 
         {/* Terminal output */}
-        <div className={`${isMobile ? 'mb-3' : 'mb-4'}`}>
+        <div ref={outputRef} className={`${isMobile ? 'mb-3' : 'mb-4'}`}>
           {output.map((line, index) => (
             <div key={index} className={`${isMobile ? 'leading-normal break-words' : 'leading-relaxed'}`} dangerouslySetInnerHTML={{ __html: line }}>
             </div>
