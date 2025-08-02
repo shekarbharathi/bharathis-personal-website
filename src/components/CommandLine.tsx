@@ -53,6 +53,7 @@ const CommandLine: React.FC<CommandLineProps> = ({ onRainCommand, onSametymeNavi
       '  neo - About Bharathi Shekar',
       '  side-hustles - Side projects and ventures',
       '  patents - Patent portfolio',
+      '  movies - Film and cinema interests',
       '  clear - Clear the screen',
       '  reboot - Reboot the matrix system',
       ''
@@ -77,6 +78,10 @@ const CommandLine: React.FC<CommandLineProps> = ({ onRainCommand, onSametymeNavi
     patents: [
       '- <a href="https://patents.google.com/?inventor=Bharathi+Shekar" target="_blank" rel="noopener noreferrer" class="text-green-300 underline hover:text-green-200 transition-colors">17 patents</a> granted (some expired!!) spanning computer vision, user location, data analytics, social and search.',
       '- 4 defensive publications spanning <a href="https://priorart.ip.com/IPCOM/000214927" target="_blank" rel="noopener noreferrer" class="text-green-300 underline hover:text-green-200 transition-colors">search listings</a>, <a href="https://priorart.ip.com/IPCOM/000214394" target="_blank" rel="noopener noreferrer" class="text-green-300 underline hover:text-green-200 transition-colors">advertisements</a>, <a href="https://priorart.ip.com/IPCOM/000216663" target="_blank" rel="noopener noreferrer" class="text-green-300 underline hover:text-green-200 transition-colors">user location</a>, <a href="https://priorart.ip.com/IPCOM/000216324" target="_blank" rel="noopener noreferrer" class="text-green-300 underline hover:text-green-200 transition-colors">social circle</a>.',
+      ''
+    ],
+    movies: [
+      'Coming soon...',
       ''
     ],
     clear: [],
