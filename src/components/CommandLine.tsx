@@ -4,6 +4,7 @@ interface CommandLineProps {
   onRainCommand?: () => void;
   onSametymeNavigation?: () => void;
   onEasymilkNavigation?: () => void;
+  onZukzukoneNavigation?: () => void;
 }
 
 const CommandLine: React.FC<CommandLineProps> = ({ onRainCommand, onSametymeNavigation, onEasymilkNavigation }) => {
@@ -68,7 +69,7 @@ const CommandLine: React.FC<CommandLineProps> = ({ onRainCommand, onSametymeNavi
     'side-hustles': [
       '- <a href="#" onclick="handleSametymeClick(event)" class="text-green-300 underline hover:text-green-200 transition-colors">SameTyme</a> was an appointment fulfilment (not booking) service in Bangalore. It scaled to 20K+ fulfilled appointments before shutting down.',
       '- <a href="#" onclick="handleEasymilkClick(event)" class="text-green-300 underline hover:text-green-200 transition-colors">EasyMilk</a> was a first of its kind e-commerce subscription service. It serviced 10K+ households at its peak in Hyderabad.',
-      '- ZukZukOne: TV ScreenTime awareness app using computer vision on the edge.',
+      '- <a href="#" onclick="handleZukzukoneClick(event)" class="text-green-300 underline hover:text-green-200 transition-colors">ZukZukOne</a>: TV ScreenTime awareness app using computer vision on the edge.',
       '- Shulkam was a low cost money & material tracking system for SMBs.',
       '- Cognibloom was a micro-learning focused online evaluation tool.',
       ''
@@ -104,11 +105,22 @@ const CommandLine: React.FC<CommandLineProps> = ({ onRainCommand, onSametymeNavi
       }, 700);
     };
 
+    (window as any).handleZukzukoneClick = (e: Event) => {
+      e.preventDefault();
+      // Trigger matrix rain animation
+      onZukzukoneNavigation?.();
+      // Navigate after animation completes
+      setTimeout(() => {
+        window.location.href = '/zukzukone.html';
+      }, 700);
+    };
+
     return () => {
       delete (window as any).handleSametymeClick;
       delete (window as any).handleEasymilkClick;
+      delete (window as any).handleZukzukoneClick;
     };
-  }, [onSametymeNavigation, onEasymilkNavigation]);
+  }, [onSametymeNavigation, onEasymilkNavigation, onZukzukoneNavigation]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

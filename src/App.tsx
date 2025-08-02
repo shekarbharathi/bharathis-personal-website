@@ -11,6 +11,7 @@ function App() {
   const [showRainAnimation, setShowRainAnimation] = useState(false);
   const [showSametymeRain, setShowSametymeRain] = useState(false);
   const [showEasymilkRain, setShowEasymilkRain] = useState(false);
+  const [showZukzukoneRain, setShowZukzukoneRain] = useState(false);
 
   // Clear the hash after checking it
   React.useEffect(() => {
@@ -57,6 +58,16 @@ function App() {
     // Navigation will be handled by the CommandLine component
   };
 
+  const handleZukzukoneNavigation = () => {
+    setShowZukzukoneRain(true);
+    setShowCommandLine(false);
+  };
+
+  const handleZukzukoneRainComplete = () => {
+    setShowZukzukoneRain(false);
+    // Navigation will be handled by the CommandLine component
+  };
+
   return (
     <div className="relative">
       {!showCommandLine && (
@@ -79,9 +90,14 @@ function App() {
           <MatrixRain onAnimationComplete={handleEasymilkRainComplete} duration={700} />
         </div>
       )}
+      {showZukzukoneRain && (
+        <div className="animate-fade-in">
+          <MatrixRain onAnimationComplete={handleZukzukoneRainComplete} duration={700} />
+        </div>
+      )}
       {showCommandLine && (
         <div className="animate-fade-in">
-          <CommandLine onRainCommand={handleRainCommand} onSametymeNavigation={handleSametymeNavigation} onEasymilkNavigation={handleEasymilkNavigation} />
+          <CommandLine onRainCommand={handleRainCommand} onSametymeNavigation={handleSametymeNavigation} onEasymilkNavigation={handleEasymilkNavigation} onZukzukoneNavigation={handleZukzukoneNavigation} />
         </div>
       )}
     </div>
