@@ -7,7 +7,7 @@ interface CommandLineProps {
   onZukzukoneNavigation?: () => void;
 }
 
-const CommandLine: React.FC<CommandLineProps> = ({ onRainCommand, onSametymeNavigation, onEasymilkNavigation }) => {
+const CommandLine: React.FC<CommandLineProps> = ({ onRainCommand, onSametymeNavigation, onEasymilkNavigation, onZukzukoneNavigation }) => {
   const [input, setInput] = useState('');
   const [output, setOutput] = useState<string[]>([
     'MATRIX COMMAND INTERFACE v2.0',
