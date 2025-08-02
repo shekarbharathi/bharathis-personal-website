@@ -81,7 +81,7 @@ const CommandLine: React.FC<CommandLineProps> = ({ onRainCommand, onSametymeNavi
       ''
     ],
     movies: [
-      'Coming soon...',
+      '- <a href="https://cubicletalkies.wordpress.com/" target="_blank" rel="noopener noreferrer" class="text-green-300 underline hover:text-green-200 transition-colors">Cubicle Talkies</a> was a conversational style blog where <a href="https://www.imdb.com/name/nm7810077/" target="_blank" rel="noopener noreferrer" class="text-green-300 underline hover:text-green-200 transition-colors">Harish</a>, <a href="https://www.linkedin.com/in/karthickhariharan/" target="_blank" rel="noopener noreferrer" class="text-green-300 underline hover:text-green-200 transition-colors">Karthick</a> and I analysed movies from world cinema.',
       ''
     ],
     clear: [],
