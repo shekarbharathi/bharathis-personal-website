@@ -4,7 +4,8 @@ export const unixCommands = [
   'pwd',
   'whoami',
   'date',
-  'mail'
+  'mail',
+  'clear'
 ] as const;
 
 export type UnixCommand = typeof unixCommands[number];

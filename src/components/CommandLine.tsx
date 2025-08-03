@@ -70,7 +70,6 @@ const CommandLine: React.FC<CommandLineProps> = ({ onRainCommand, onSametymeNavi
       '  side-hustles - Side projects and ventures',
       '  patents - Patent portfolio',
       '  movies - Film and cinema interests',
-      '  clear - Clear the screen',
       '  reboot - Reboot the matrix system',
       ''
     ],
@@ -104,7 +103,6 @@ const CommandLine: React.FC<CommandLineProps> = ({ onRainCommand, onSametymeNavi
       '- <a href="https://www.youtube.com/watch?v=DaPDuq8wUT8" target="_blank" rel="noopener noreferrer" class="text-green-300 underline hover:text-green-200 transition-colors">Leonidas, The Spartan King</a>: An experiment in Parallel Editing.',
       ''
     ],
-    clear: [],
     reboot: []
   };
 
@@ -163,9 +161,7 @@ const CommandLine: React.FC<CommandLineProps> = ({ onRainCommand, onSametymeNavi
     // Add user input to output
     const newOutput = [...output, `> ${fullInput}`];
     
-    if (command === 'clear') {
-      setOutput(['MATRIX COMMAND INTERFACE v2.0', 'Type "help" for available commands.', '']);
-    } else if (command === 'reboot') {
+    if (command === 'reboot') {
       setOutput([...newOutput, 'Rebooting matrix system...', '']);
       // Trigger reboot animation after a short delay
       setTimeout(() => {
@@ -175,6 +171,12 @@ const CommandLine: React.FC<CommandLineProps> = ({ onRainCommand, onSametymeNavi
       setOutput([...newOutput, ...commands[command as keyof typeof commands]]);
     } else if (isUnixCommand(command)) {
       const result = executeUnixCommand(fullInput.toLowerCase());
+      // Handle special clear command
+      if (result.length === 1 && result[0] === '__CLEAR_SCREEN__') {
+        setOutput(['MATRIX COMMAND INTERFACE v2.0', 'Type "help" for available commands.', '']);
+        setInput('');
+        return;
+      }
       setOutput([...newOutput, ...result]);
     } else if (command === '') {
       setOutput([...newOutput, '']);
