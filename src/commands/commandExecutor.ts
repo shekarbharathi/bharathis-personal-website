@@ -3,13 +3,15 @@ import { executeLS } from './ls';
 import { executePWD } from './pwd';
 import { executeWhoami } from './whoami';
 import { executeDate } from './date';
+import { executeMail } from './mail';
 
 // Command executor mapping with subcommand support
 const commandExecutors: Record<UnixCommand, (subcommands: string[]) => string[]> = {
   'ls': executeLS,
   'pwd': executePWD,
   'whoami': executeWhoami,
-  'date': executeDate
+  'date': executeDate,
+  'mail': executeMail
 };
 
 // Execute a Unix command with subcommands
