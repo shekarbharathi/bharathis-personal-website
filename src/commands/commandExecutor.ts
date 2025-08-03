@@ -5,6 +5,7 @@ import { executeWhoami } from './whoami';
 import { executeDate } from './date';
 import { executeMail } from './mail';
 import { executeClear } from './clear';
+import { executeEcho } from './echo';
 
 // Command executor mapping with subcommand support
 const commandExecutors: Record<UnixCommand, (subcommands: string[]) => string[]> = {
@@ -13,7 +14,8 @@ const commandExecutors: Record<UnixCommand, (subcommands: string[]) => string[]>
   'whoami': executeWhoami,
   'date': executeDate,
   'mail': executeMail,
-  'clear': executeClear
+  'clear': executeClear,
+  'echo': executeEcho
 };
 
 // Execute a Unix command with subcommands

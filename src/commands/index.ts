@@ -5,7 +5,8 @@ export const unixCommands = [
   'whoami',
   'date',
   'mail',
-  'clear'
+  'clear',
+  'echo'
 ] as const;
 
 export type UnixCommand = typeof unixCommands[number];
