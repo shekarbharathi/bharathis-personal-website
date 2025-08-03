@@ -1,6 +1,4 @@
-import React from 'react';
-
-export const executePWD = (): string[] => {
+export const executePWD = (subcommands: string[]): string[] => {
   return [
     '/home/neo/',
     ''

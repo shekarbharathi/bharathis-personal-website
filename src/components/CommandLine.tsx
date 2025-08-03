@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { isUnixCommand, executeUnixCommand } from '../commands';
+import { isUnixCommand, parseCommand } from '../commands';
+import { executeUnixCommand } from '../commands/commandExecutor';
 
 interface CommandLineProps {
   onRainCommand?: () => void;
@@ -148,18 +149,19 @@ const CommandLine: React.FC<CommandLineProps> = ({ onRainCommand, onSametymeNavi
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const command = input.toLowerCase().trim();
+    const fullInput = input.trim();
+    const command = fullInput.toLowerCase().split(/\s+/)[0] || '';
     
     // Add command to history if it's not empty and not the same as the last command
-    if (input.trim() && (commandHistory.length === 0 || commandHistory[commandHistory.length - 1] !== input.trim())) {
-      setCommandHistory(prev => [...prev, input.trim()]);
+    if (fullInput && (commandHistory.length === 0 || commandHistory[commandHistory.length - 1] !== fullInput)) {
+      setCommandHistory(prev => [...prev, fullInput]);
     }
     
     // Reset history index
     setHistoryIndex(-1);
     
     // Add user input to output
-    const newOutput = [...output, `> ${input}`];
+    const newOutput = [...output, `> ${fullInput}`];
     
     if (command === 'clear') {
       setOutput(['MATRIX COMMAND INTERFACE v2.0', 'Type "help" for available commands.', '']);
@@ -172,7 +174,7 @@ const CommandLine: React.FC<CommandLineProps> = ({ onRainCommand, onSametymeNavi
     } else if (commands[command as keyof typeof commands]) {
       setOutput([...newOutput, ...commands[command as keyof typeof commands]]);
     } else if (isUnixCommand(command)) {
-      const result = executeUnixCommand(command);
+      const result = executeUnixCommand(fullInput.toLowerCase());
       setOutput([...newOutput, ...result]);
     } else if (command === '') {
       setOutput([...newOutput, '']);

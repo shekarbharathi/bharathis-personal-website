@@ -1,6 +1,4 @@
-import React from 'react';
-
-export const executeWhoami = (): string[] => {
+export const executeWhoami = (subcommands: string[]): string[] => {
   return [
     'neo',
     ''

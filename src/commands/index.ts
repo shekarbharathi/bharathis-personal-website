@@ -7,7 +7,15 @@ export const unixCommands = [
 
 export type UnixCommand = typeof unixCommands[number];
 
-// Check if a command is a supported Unix command
+// Parse command input to extract base command and subcommands
+export const parseCommand = (input: string): { command: string; subcommands: string[] } => {
+  const parts = input.trim().split(/\s+/);
+  const command = parts[0] || '';
+  const subcommands = parts.slice(1);
+  return { command, subcommands };
+};
+
+// Check if a base command is a supported Unix command
 export const isUnixCommand = (command: string): command is UnixCommand => {
   return unixCommands.includes(command as UnixCommand);
 };
