@@ -44,6 +44,7 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ onAnimationComplete, duration }
     }
 
     const animationDuration = duration || (window.innerWidth <= 768 ? 3000 : 4000);
+    const animationDuration = duration || (window.innerWidth <= 768 ? 3000 : 3000);
     const fadeStartTime = animationDuration - 700; // Start fading 0.7 seconds before end
 
     const draw = () => {
