@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { isUnixCommand, executeUnixCommand } from '../commands';
 
 interface CommandLineProps {
   onRainCommand?: () => void;
@@ -170,6 +171,9 @@ const CommandLine: React.FC<CommandLineProps> = ({ onRainCommand, onSametymeNavi
       }, 500);
     } else if (commands[command as keyof typeof commands]) {
       setOutput([...newOutput, ...commands[command as keyof typeof commands]]);
+    } else if (isUnixCommand(command)) {
+      const result = executeUnixCommand(command);
+      setOutput([...newOutput, ...result]);
     } else if (command === '') {
       setOutput([...newOutput, '']);
     } else {
