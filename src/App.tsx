@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import MatrixRain from './components/MatrixRain';
-import { CommandLine } from './components/CommandLine';
+import CommandLine from './components/CommandLine';
 
 function App() {
   const [showCommandLine, setShowCommandLine] = useState(() => {
@@ -69,7 +69,7 @@ function App() {
   };
 
   return (
-    <div className="relative h-screen w-screen overflow-hidden">
+    <div className="relative">
       {!showCommandLine && (
         <div className={`transition-opacity duration-1000 ${fadeOut ? 'opacity-0' : 'opacity-100'}`}>
           <MatrixRain onAnimationComplete={handleAnimationComplete} />
@@ -96,7 +96,7 @@ function App() {
         </div>
       )}
       {showCommandLine && (
-        <div className="fixed inset-0 w-full h-full z-50 bg-black">
+        <div className="animate-fade-in">
           <CommandLine onRainCommand={handleRainCommand} onSametymeNavigation={handleSametymeNavigation} onEasymilkNavigation={handleEasymilkNavigation} onZukzukoneNavigation={handleZukzukoneNavigation} />
         </div>
       )}

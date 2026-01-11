@@ -2,93 +2,32 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/matrix-favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="theme-color" content="#000000" />
     <title>Bharathi Shekar</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
-      * {
+      body {
         margin: 0;
         padding: 0;
-        box-sizing: border-box;
+        background: #000;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+        -webkit-tap-highlight-color: transparent;
       }
       
-      body {
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        background: white;
-        color: black;
-        line-height: 1.6;
-      }
-      
-      .container {
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 2rem;
-      }
-      
-      .content {
-        text-align: center;
-        max-width: 600px;
-        width: 100%;
-      }
-      
-      h1 {
-        font-size: 2.5rem;
-        font-weight: 500;
-        margin-bottom: 2rem;
-        letter-spacing: -0.025em;
-      }
-      
-      .matrix-link {
-        display: inline-block;
-        margin-top: 2rem;
-        padding: 0.75rem 1.5rem;
-        background: black;
-        color: white;
-        text-decoration: none;
-        border-radius: 6px;
-        font-weight: 500;
-        transition: all 0.2s ease;
-      }
-      
-      .matrix-link:hover {
-        background: #333;
-        transform: translateY(-1px);
-      }
-      
-      /* Mobile responsiveness */
-      @media (max-width: 768px) {
-        .container {
-          padding: 1rem;
-        }
-        
-        h1 {
-          font-size: 2rem;
-        }
-        
-        .matrix-link {
-          padding: 0.875rem 1.75rem;
-          font-size: 1rem;
-        }
-      }
-      
-      @media (max-width: 480px) {
-        h1 {
-          font-size: 1.75rem;
+      /* Prevent zoom on input focus for iOS */
+      @media screen and (max-width: 768px) {
+        input, textarea, select {
+          font-size: 16px !important;
         }
       }
     </style>
   </head>
   <body>
-    <div class="container">
-      <div class="content">
-        <h1>Hi! I'm Bharathi Shekar</h1>
-        <a href="/matrix-bharathi-shekar/" class="matrix-link">Enter the Matrix</a>
-      </div>
-    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

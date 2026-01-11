@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Hide default text cursor in terminal input */
+input[type="text"] {
+  caret-color: transparent;
+}
