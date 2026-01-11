@@ -1,11 +1,11 @@
 {
-  "name": "vite-react-typescript-starter",
+  "name": "bharathi-shekar-website",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "vite --port 3000",
+    "build": "cd matrix-bharathi-shekar && vite build --outDir ../dist/matrix-bharathi-shekar && cd .. && mkdir -p dist && cp index.html dist/",
     "lint": "eslint .",
     "preview": "vite preview"
   },
