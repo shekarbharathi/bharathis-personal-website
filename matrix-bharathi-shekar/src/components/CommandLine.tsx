@@ -3,6 +3,7 @@ import { Terminal, User, Folder, ChevronRight } from 'lucide-react';
 import { executeCommand } from '../commands/commandExecutor.tsx';
 
 interface CommandLineProps {
+  onRainCommand?: () => void;
   onSametymeNavigation?: () => void;
   onEasymilkNavigation?: () => void;
   onZukzukoneNavigation?: () => void;
@@ -15,6 +16,7 @@ interface CommandHistory {
 }
 
 export const CommandLine: React.FC<CommandLineProps> = ({
+  onRainCommand,
   onSametymeNavigation,
   onEasymilkNavigation,
   onZukzukoneNavigation
@@ -76,6 +78,7 @@ export const CommandLine: React.FC<CommandLineProps> = ({
 
     // Execute command and get output
     const output = executeCommand(command, {
+      onRainCommand,
       onSametymeNavigation: handleSametymeNavigation,
       onEasymilkNavigation: handleEasymilkNavigation,
       onZukzukoneNavigation: handleZukzukoneNavigation
@@ -118,11 +121,11 @@ export const CommandLine: React.FC<CommandLineProps> = ({
   };
 
   return (
-    <div className="bg-black text-green-400 font-mono text-sm h-full flex flex-col">
+    <div className="w-full h-full bg-black text-green-400 font-mono text-sm flex flex-col">
       {/* Terminal Header */}
-      <div className="flex items-center gap-2 px-4 py-3 bg-gray-900 border-b border-green-400/30">
+      <div className="flex items-center gap-2 px-4 py-3 bg-gray-900 border-b-2 border-green-400">
         <Terminal size={16} className="text-green-400" />
-        <span className="text-green-400 font-bold text-base">The Matrix</span>
+        <span className="text-green-400 font-bold text-lg">The Matrix</span>
         <div className="ml-auto flex gap-1">
           <div className="w-3 h-3 rounded-full bg-red-500"></div>
           <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
@@ -131,15 +134,15 @@ export const CommandLine: React.FC<CommandLineProps> = ({
       </div>
 
       {/* Terminal Content */}
-      <div 
+      <div
         ref={terminalRef}
-        className="flex-1 p-4 overflow-y-auto cursor-text"
+        className="flex-1 p-4 overflow-y-auto cursor-text bg-black"
         onClick={handleTerminalClick}
       >
         {/* Welcome Message */}
-        <div className="mb-4">
-          <div className="text-green-400 mb-2 font-semibold">Matrix Command Line Interface v2.0</div>
-          <div className="text-green-400/80 text-sm mb-2">
+        <div className="mb-6 text-green-400">
+          <div className="text-green-400 mb-3 font-bold text-lg">Matrix Command Line Interface v2.0</div>
+          <div className="text-green-400 text-base">
             Type 'help' for available commands.
           </div>
         </div>

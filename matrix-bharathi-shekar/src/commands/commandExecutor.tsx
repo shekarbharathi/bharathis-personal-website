@@ -1,6 +1,7 @@
 import React from 'react';
 
 interface CommandHandlers {
+  onRainCommand?: () => void;
   onSametymeNavigation?: () => void;
   onEasymilkNavigation?: () => void;
   onZukzukoneNavigation?: () => void;
