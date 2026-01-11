@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Terminal, User, Folder, ChevronRight } from 'lucide-react';
-import { executeCommand } from '../commands/commandExecutor';
+import { executeCommand } from '../commands/commandExecutor.tsx';
 
 interface CommandLineProps {
   onSametymeNavigation?: () => void;
