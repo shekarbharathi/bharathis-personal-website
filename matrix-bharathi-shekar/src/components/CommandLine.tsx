@@ -120,9 +120,9 @@ export const CommandLine: React.FC<CommandLineProps> = ({
   return (
     <div className="bg-black text-green-400 font-mono text-sm h-full flex flex-col">
       {/* Terminal Header */}
-      <div className="flex items-center gap-2 px-4 py-2 bg-gray-900 border-b border-green-400/30">
-        <Terminal size={16} />
-        <span className="text-green-300">Matrix Terminal v1.0</span>
+      <div className="flex items-center gap-2 px-4 py-3 bg-gray-900 border-b border-green-400/30">
+        <Terminal size={16} className="text-green-400" />
+        <span className="text-green-400 font-bold text-base">The Matrix</span>
         <div className="ml-auto flex gap-1">
           <div className="w-3 h-3 rounded-full bg-red-500"></div>
           <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
@@ -138,9 +138,9 @@ export const CommandLine: React.FC<CommandLineProps> = ({
       >
         {/* Welcome Message */}
         <div className="mb-4">
-          <div className="text-green-300 mb-2">Welcome to the Matrix Terminal</div>
-          <div className="text-green-500/70 text-xs mb-2">
-            Type 'help' to see available commands
+          <div className="text-green-400 mb-2 font-semibold">Matrix Command Line Interface v2.0</div>
+          <div className="text-green-400/80 text-sm mb-2">
+            Type 'help' for available commands.
           </div>
         </div>
 
@@ -155,7 +155,7 @@ export const CommandLine: React.FC<CommandLineProps> = ({
               <Folder size={12} className="text-blue-400" />
               <span className="text-blue-400">~</span>
               <ChevronRight size={12} className="text-green-400" />
-              <span className="text-white">{entry.command}</span>
+              <span className="text-green-400">{entry.command}</span>
             </div>
             {/* Command Output */}
             <div className="ml-4 text-green-400/90">
@@ -178,7 +178,7 @@ export const CommandLine: React.FC<CommandLineProps> = ({
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
-            className="flex-1 bg-transparent outline-none text-white caret-green-400"
+            className="flex-1 bg-transparent outline-none text-green-400"
             autoComplete="off"
             spellCheck="false"
           />
