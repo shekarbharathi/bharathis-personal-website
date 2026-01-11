@@ -69,7 +69,7 @@ function App() {
   };
 
   return (
-    <div className="relative">
+    <div className="relative h-screen w-screen overflow-hidden">
       {!showCommandLine && (
         <div className={`transition-opacity duration-1000 ${fadeOut ? 'opacity-0' : 'opacity-100'}`}>
           <MatrixRain onAnimationComplete={handleAnimationComplete} />
@@ -96,7 +96,7 @@ function App() {
         </div>
       )}
       {showCommandLine && (
-        <div className="animate-fade-in">
+        <div className="animate-fade-in h-full">
           <CommandLine onRainCommand={handleRainCommand} onSametymeNavigation={handleSametymeNavigation} onEasymilkNavigation={handleEasymilkNavigation} onZukzukoneNavigation={handleZukzukoneNavigation} />
         </div>
       )}
