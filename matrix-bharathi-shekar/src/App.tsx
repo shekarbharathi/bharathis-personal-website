@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import MatrixRain from './components/MatrixRain';
-import CommandLine from './components/CommandLine';
+import { CommandLine } from './components/CommandLine';
 
 function App() {
   const [showCommandLine, setShowCommandLine] = useState(() => {
