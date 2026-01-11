@@ -9,13 +9,13 @@ interface CommandHandlers {
 
 export function executeCommand(command: string, handlers: CommandHandlers): React.ReactNode {
   const cmd = command.toLowerCase().trim();
-  
+
   switch (cmd) {
     case 'help':
       return (
-        <div className="space-y-1">
-          <div className="text-green-300">Available commands:</div>
-          <div className="ml-4 space-y-1 text-green-400/80">
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+          <div style={{ color: '#00ff00', fontSize: '16px' }}>Available commands:</div>
+          <div style={{ marginLeft: '1rem', display: 'flex', flexDirection: 'column', gap: '0.25rem', color: '#00ff00' }}>
             <div>help - Show this help message</div>
             <div>clear - Clear the terminal</div>
             <div>sametyme - Access SameTyme project archive</div>
@@ -26,32 +26,32 @@ export function executeCommand(command: string, handlers: CommandHandlers): Reac
           </div>
         </div>
       );
-    
+
     case 'clear':
       // This will be handled by the CommandLine component
       return null;
-    
+
     case 'sametyme':
       handlers.onSametymeNavigation?.();
-      return <div className="text-green-300">Accessing SameTyme archive...</div>;
-    
+      return <div style={{ color: '#00ff00' }}>Accessing SameTyme archive...</div>;
+
     case 'easymilk':
       handlers.onEasymilkNavigation?.();
-      return <div className="text-green-300">Accessing EasyMilk archive...</div>;
-    
+      return <div style={{ color: '#00ff00' }}>Accessing EasyMilk archive...</div>;
+
     case 'zukzukone':
       handlers.onZukzukoneNavigation?.();
-      return <div className="text-green-300">Accessing ZukZukOne archive...</div>;
-    
+      return <div style={{ color: '#00ff00' }}>Accessing ZukZukOne archive...</div>;
+
     case 'whoami':
-      return <div>neo</div>;
-    
+      return <div style={{ color: '#00ff00' }}>neo</div>;
+
     case 'date':
-      return <div>{new Date().toString()}</div>;
-    
+      return <div style={{ color: '#00ff00' }}>{new Date().toString()}</div>;
+
     default:
       return (
-        <div className="text-red-400">
+        <div style={{ color: '#ff0000' }}>
           Command not found: {command}. Type 'help' for available commands.
         </div>
       );

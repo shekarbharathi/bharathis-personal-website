@@ -96,7 +96,7 @@ function App() {
         </div>
       )}
       {showCommandLine && (
-        <div className="animate-fade-in absolute inset-0 w-full h-full">
+        <div className="fixed inset-0 w-full h-full z-50 bg-black">
           <CommandLine onRainCommand={handleRainCommand} onSametymeNavigation={handleSametymeNavigation} onEasymilkNavigation={handleEasymilkNavigation} onZukzukoneNavigation={handleZukzukoneNavigation} />
         </div>
       )}
