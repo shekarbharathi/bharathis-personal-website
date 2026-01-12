@@ -24,7 +24,7 @@ const LandingPage: React.FC = () => {
                 rel="noopener noreferrer"
                 className="text-blue-600 hover:text-blue-800 underline"
               >
-                View LinkedIn Profile
+                LinkedIn
               </a>
             </p>
           </div>
@@ -38,7 +38,7 @@ const LandingPage: React.FC = () => {
                 rel="noopener noreferrer"
                 className="text-blue-600 hover:text-blue-800 underline"
               >
-                17+ granted patents
+                17 granted patents
               </a>{' '}
               spanning computer vision, data analytics, and search
             </p>
