@@ -1,0 +1,56 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+
+const LandingPage: React.FC = () => {
+  return (
+    <div className="min-h-screen bg-white flex items-center justify-center p-8" style={{ fontFamily: 'Inter, sans-serif' }}>
+      <div className="max-w-2xl w-full">
+        <div className="text-center mb-12">
+          <h1 className="text-5xl font-bold text-gray-900 mb-4">
+            Bharathi Shekar
+          </h1>
+          <p className="text-xl text-gray-600 mb-8">
+            Product & Engineering Leader • Inventor • Cinema Enthusiast
+          </p>
+        </div>
+
+        <div className="space-y-6 mb-12">
+          <div className="bg-gray-50 rounded-lg p-6 hover:bg-gray-100 transition-colors">
+            <h2 className="text-2xl font-semibold text-gray-900 mb-2">Experience</h2>
+            <p className="text-gray-700">
+              Product & Engineering roles at Zeta, Ola, Yahoo, and Sun Microsystems
+            </p>
+          </div>
+
+          <div className="bg-gray-50 rounded-lg p-6 hover:bg-gray-100 transition-colors">
+            <h2 className="text-2xl font-semibold text-gray-900 mb-2">Innovation</h2>
+            <p className="text-gray-700">
+              17+ granted patents spanning computer vision, data analytics, and search
+            </p>
+          </div>
+
+          <div className="bg-gray-50 rounded-lg p-6 hover:bg-gray-100 transition-colors">
+            <h2 className="text-2xl font-semibold text-gray-900 mb-2">Ventures</h2>
+            <p className="text-gray-700">
+              Founded SameTyme, EasyMilk, ZukZukOne, and other SaaS products
+            </p>
+          </div>
+        </div>
+
+        <div className="text-center">
+          <Link
+            to="/matrix"
+            className="inline-block bg-gray-900 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-gray-800 transition-colors shadow-lg hover:shadow-xl"
+          >
+            Enter The Matrix
+          </Link>
+          <p className="mt-4 text-sm text-gray-500">
+            Experience an interactive command-line interface
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default LandingPage;

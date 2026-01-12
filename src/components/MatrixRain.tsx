@@ -117,8 +117,7 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ onAnimationComplete, duration }
     <canvas
       ref={canvasRef}
       className="fixed inset-0 bg-black z-50 transition-opacity duration-1000"
-      style={{ opacity }}
-      style={{ display: 'block' }}
+      style={{ opacity, display: 'block' }}
     />
   );
 };
