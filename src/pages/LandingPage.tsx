@@ -22,7 +22,7 @@ const LandingPage: React.FC = () => {
                 href="https://www.linkedin.com/in/bharathishekar/?originalSubdomain=in"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-blue-600 hover:text-blue-800 underline"
+                className="text-gray-700 hover:text-gray-900 underline"
               >
                 LinkedIn
               </a>
@@ -36,7 +36,7 @@ const LandingPage: React.FC = () => {
                 href="https://patents.google.com/?inventor=Bharathi+Shekar"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-blue-600 hover:text-blue-800 underline"
+                className="text-gray-700 hover:text-gray-900 underline"
               >
                 17 granted patents
               </a>{' '}
@@ -59,7 +59,7 @@ const LandingPage: React.FC = () => {
                 href="https://cubicletalkies.wordpress.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-blue-600 hover:text-blue-800 underline"
+                className="text-gray-700 hover:text-gray-900 underline"
               >
                 Cubicle Talkies
               </a>
@@ -68,7 +68,7 @@ const LandingPage: React.FC = () => {
                 href="https://www.youtube.com/watch?v=esyuA1g8BqU"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-blue-600 hover:text-blue-800 underline"
+                className="text-gray-700 hover:text-gray-900 underline"
               >
                 A small video
               </a>{' '}
