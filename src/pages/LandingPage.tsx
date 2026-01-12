@@ -62,7 +62,7 @@ const LandingPage: React.FC = () => {
                 className="text-blue-600 hover:text-blue-800 underline"
               >
                 Cubicle Talkies
-              </a>
+              </a>{' '}
               was a conversational style blog.
             </p>
           </div>
