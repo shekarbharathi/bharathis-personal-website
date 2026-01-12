@@ -50,6 +50,13 @@ const LandingPage: React.FC = () => {
               Founded SameTyme, EasyMilk, ZukZukOne, and other SaaS products
             </p>
           </div>
+
+          <div className="bg-gray-50 rounded-lg p-6 hover:bg-gray-100 transition-colors">
+            <h2 className="text-2xl font-semibold text-gray-900 mb-2">Movies</h2>
+            <p className="text-gray-700">
+              Coming soon
+            </p>
+          </div>
         </div>
 
         <div className="text-center">
