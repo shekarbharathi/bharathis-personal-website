@@ -54,7 +54,16 @@ const LandingPage: React.FC = () => {
           <div className="bg-gray-50 rounded-lg p-6 hover:bg-gray-100 transition-colors">
             <h2 className="text-2xl font-semibold text-gray-900 mb-2">Movies</h2>
             <p className="text-gray-700">
-              Coming soon
+
+              <a
+                href="https://cubicletalkies.wordpress.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-600 hover:text-blue-800 underline"
+              >
+                Cubicle Talkies
+              </a>
+              was a conversational style blog.
             </p>
           </div>
         </div>
