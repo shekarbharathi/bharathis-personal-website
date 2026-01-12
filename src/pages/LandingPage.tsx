@@ -17,7 +17,7 @@ const LandingPage: React.FC = () => {
           <div className="bg-gray-50 rounded-lg p-6 hover:bg-gray-100 transition-colors">
             <h2 className="text-2xl font-semibold text-gray-900 mb-2">Work Experience</h2>
             <p className="text-gray-700">
-              Product & Engineering roles at multiple companies (Zeta, Ola, Yahoo, and Sun Microsystems).
+              Product & Engineering roles at Zeta, Ola, Yahoo, and Sun Microsystems.
             </p>
           </div>
 
