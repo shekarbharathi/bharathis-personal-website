@@ -63,7 +63,15 @@ const LandingPage: React.FC = () => {
               >
                 Cubicle Talkies
               </a>{' '}
-              was a conversational style blog.
+              .
+              <a
+                href="https://www.youtube.com/watch?v=esyuA1g8BqU"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-600 hover:text-blue-800 underline"
+              >
+                Save Power to Empower
+              </a>{' '}.
             </p>
           </div>
         </div>
