@@ -17,14 +17,30 @@ const LandingPage: React.FC = () => {
           <div className="bg-gray-50 rounded-lg p-6 hover:bg-gray-100 transition-colors">
             <h2 className="text-2xl font-semibold text-gray-900 mb-2">Work Experience</h2>
             <p className="text-gray-700">
-              Product & Engineering roles at Zeta, Ola, Yahoo, and Sun Microsystems.
+              Product & Engineering roles at Zeta, Ola, Yahoo, and Sun Microsystems.{' '}
+              <a
+                href="https://www.linkedin.com/in/bharathishekar/?originalSubdomain=in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-600 hover:text-blue-800 underline"
+              >
+                View LinkedIn Profile
+              </a>
             </p>
           </div>
 
           <div className="bg-gray-50 rounded-lg p-6 hover:bg-gray-100 transition-colors">
             <h2 className="text-2xl font-semibold text-gray-900 mb-2">Innovation</h2>
             <p className="text-gray-700">
-              17+ granted patents spanning computer vision, data analytics, and search
+              <a
+                href="https://patents.google.com/?inventor=Bharathi+Shekar"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-600 hover:text-blue-800 underline"
+              >
+                17+ granted patents
+              </a>{' '}
+              spanning computer vision, data analytics, and search
             </p>
           </div>
 
