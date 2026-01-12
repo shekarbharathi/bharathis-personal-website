@@ -60,7 +60,7 @@ const LandingPage: React.FC = () => {
             Enter The Matrix
           </Link>
           <p className="mt-4 text-sm text-gray-500">
-            Experience an interactive command-line interface
+            Understand my work with an interactive command-line interface
           </p>
         </div>
       </div>
