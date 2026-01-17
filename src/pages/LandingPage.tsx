@@ -14,7 +14,7 @@ const LandingPage: React.FC = () => {
           <img
             src="/myphotolightercropped.png"
             alt="Bharathi Shekar"
-            className="w-24 h-24 rounded-full mx-auto mb-8 object-cover"
+            className="w-24 h-24 rounded-lg mx-auto mb-8 object-cover"
           />
         </div>
 
