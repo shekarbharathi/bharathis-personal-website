@@ -8,9 +8,14 @@ const LandingPage: React.FC = () => {
         <div className="text-center mb-12">
           <h1 className="text-5xl font-bold text-gray-900 mb-4">
           </h1>
-          <p className="text-xl text-gray-600 mb-8">
+          <p className="text-xl text-gray-600 mb-4">
             Hi, I am Bharathi Shekar.
           </p>
+          <img
+            src="/myphotolightercropped.png"
+            alt="Bharathi Shekar"
+            className="w-24 h-24 rounded-full mx-auto mb-8 object-cover"
+          />
         </div>
 
         <div className="space-y-6 mb-12">
