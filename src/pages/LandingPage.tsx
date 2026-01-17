@@ -12,9 +12,9 @@ const LandingPage: React.FC = () => {
             Hi, I am Bharathi Shekar.
           </p>
           <img
-            src="/myphotolightercropped.png"
+            src="/myphotolightercroppedsmaller.png"
             alt="Bharathi Shekar"
-            className="w-24 h-24 rounded-lg mx-auto mb-8 object-cover"
+            className="rounded-lg mx-auto mb-8"
           />
         </div>
 
