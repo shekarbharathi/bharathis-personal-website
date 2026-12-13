@@ -19,11 +19,12 @@
 ## Decisions, constraints & rationale
 
 - Framework: Vite + React, but project includes standalone static HTML pages in `public/`.
-- Pages now reference `.jpg` filenames (switched from `.png`) to match the user's actual image files; six assets expected in `public/`: `sametyme-token.jpg`, `sametyme-token-print.jpg`, `sametyme-doctor-display.jpg`, `arduino-setup.jpg`, `zukzukone-tvscreen.jpg`, `zukzukone-niclavision.jpg`.
-- One image path had a stray folder name baked in; corrected to `arduino-setup.jpg`.
+- Expected image assets in `public/`: `sametyme-token.jpg`, `sametyme-token-print.jpg`, `sametyme-doctor-display.jpg`, `arduino-setup.jpg`, `zukzukone-tvscreen.png`, `zukzukone-niclavision.jpg`. Extensions must match actual uploads — user's files aren't consistently named; `.png` files may arrive named `.jpeg`.
+- ZukZukOne tv screen image: upload was actually a PNG despite the `.jpeg` name; renamed to `zukzukone-tvscreen.png` and the page reference updated to match. All six images now load.
+- One earlier image path had a stray folder name baked in; corrected to `arduino-setup.jpg`.
 - Rather than fabricating assets, code handles missing images gracefully; dropping correctly named files into `public/` makes them appear with no further code changes.
 
 ## Open questions & assumptions
 
-- User has the JPEGs ready and was told to upload them to `public/` with the exact names above; placeholders remain until files land.
+- Five remaining images were expected as `.jpg` uploads; only tv-screen upload confirmed so far — placeholders may persist until the rest land.
 - EasyMilk page may get imagery later; currently unaffected by missing assets.
