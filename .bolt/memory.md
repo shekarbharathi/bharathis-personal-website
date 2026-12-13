@@ -3,9 +3,9 @@
 ## Product intent & audience
 
 - Multi-page site (plain `.html` files served from `public/`) showcasing personal hardware/IoT projects:
-  - **SameTyme** — Arduino/Nicla Vision-based token printer & doctor display project
+  - **SameTyme** — Arduino/Nicla Vision-based token printer & doctor display (clinic token issuing)
   - **EasyMilk** — project page (currently text-only, no images)
-  - **ZukZukOne** — project with a TV screen display and Nicla Vision device
+  - **ZukZukOne** — TV screen display website plus Nicla Vision device with battery
 - Audience: visitors viewing personal project demos/documentation.
 
 ## Brand personality & voice
@@ -14,16 +14,16 @@
 
 ## Visual design & UX direction
 
-- Missing/broken images should degrade gracefully: styled placeholder box ("[ IMAGE OFFLINE ]" style) in the page's green terminal look, not native broken-image icons.
+- Missing/broken images degrade gracefully: styled placeholder box ("[ IMAGE OFFLINE ]" style) in the page's green terminal look, not native broken-image icons.
 
 ## Decisions, constraints & rationale
 
 - Framework: Vite + React, but project includes standalone static HTML pages in `public/`.
-- Expected image assets (not yet uploaded) referenced by pages: `sametyme-token.png`, `sametyme-token-print.png`, `sametyme-doctor-display.png`, `arduino-setup.png`, `zukzukone-tvscreen.png`, `zukzukone-niclavision.png`.
-- One image path had a stray folder name baked in; corrected to `arduino-setup.png`.
-- Rather than fabricating assets, code was changed to handle missing images gracefully; uploading correctly named files to `public/` will make them appear with no further code changes.
+- Pages now reference `.jpg` filenames (switched from `.png`) to match the user's actual image files; six assets expected in `public/`: `sametyme-token.jpg`, `sametyme-token-print.jpg`, `sametyme-doctor-display.jpg`, `arduino-setup.jpg`, `zukzukone-tvscreen.jpg`, `zukzukone-niclavision.jpg`.
+- One image path had a stray folder name baked in; corrected to `arduino-setup.jpg`.
+- Rather than fabricating assets, code handles missing images gracefully; dropping correctly named files into `public/` makes them appear with no further code changes.
 
 ## Open questions & assumptions
 
-- User still needs to upload the actual project photos to `public/`; placeholders remain until then.
+- User has the JPEGs ready and was told to upload them to `public/` with the exact names above; placeholders remain until files land.
 - EasyMilk page may get imagery later; currently unaffected by missing assets.
