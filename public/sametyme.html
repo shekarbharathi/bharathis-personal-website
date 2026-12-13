@@ -149,7 +149,7 @@ For the hardware, we used Arduino Uno with a bunch of shields: A WiFi shield fro
 For the mobile app, we used the cross platform app development framework Ionic. For monitoring, we used uptime robot.</p>
               
               <div class="mt-6 text-center">
-                <img src="/arduino-setup.png/image.png" alt="Arduino Setup" class="matrix-border rounded max-w-full h-auto mx-auto" style="max-height: 400px;">
+                <img src="/arduino-setup.png" alt="Arduino Setup" class="matrix-border rounded max-w-full h-auto mx-auto" style="max-height: 400px;">
                 <p class="text-green-500 text-sm mt-2 italic">What is inside the box!</p>
               </div>
             </div>
@@ -196,5 +196,18 @@ We struggled to fulfil orders for the hardware and also maintain the hardware du
       </div>
     </div>
 
+  <script>
+    document.querySelectorAll('img').forEach(function (img) {
+      function swapToPlaceholder() {
+        var ph = document.createElement('div');
+        ph.className = 'matrix-border rounded max-w-full mx-auto flex items-center justify-center';
+        ph.style.cssText = 'height:220px;color:#00ff00;background:#011a01;text-align:center;padding:0 1rem;';
+        ph.textContent = '[ ' + (img.alt || 'IMAGE').toUpperCase() + ' // IMAGE OFFLINE ]';
+        img.replaceWith(ph);
+      }
+      img.addEventListener('error', swapToPlaceholder);
+      if (img.complete && img.naturalWidth === 0) swapToPlaceholder();
+    });
+  </script>
   </body>
 </html>

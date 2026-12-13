@@ -121,5 +121,18 @@
       </div>
     </div>
 
+  <script>
+    document.querySelectorAll('img').forEach(function (img) {
+      function swapToPlaceholder() {
+        var ph = document.createElement('div');
+        ph.className = 'matrix-border rounded max-w-full mx-auto flex items-center justify-center';
+        ph.style.cssText = 'height:220px;color:#00ff00;background:#011a01;text-align:center;padding:0 1rem;';
+        ph.textContent = '[ ' + (img.alt || 'IMAGE').toUpperCase() + ' // IMAGE OFFLINE ]';
+        img.replaceWith(ph);
+      }
+      img.addEventListener('error', swapToPlaceholder);
+      if (img.complete && img.naturalWidth === 0) swapToPlaceholder();
+    });
+  </script>
   </body>
 </html>
