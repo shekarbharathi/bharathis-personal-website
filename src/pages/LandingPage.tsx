@@ -52,7 +52,7 @@ const LandingPage: React.FC = () => {
           <div className="bg-gray-50 rounded-lg p-6 hover:bg-gray-100 transition-colors">
             <h2 className="text-2xl font-semibold text-gray-900 mb-2">Side Hustles</h2>
             <p className="text-gray-700">
-              Founded <a href="/sametyme-light.html" class="text-gray-700 hover:text-gray-900 underline">SameTyme</a>, EasyMilk, ZukZukOne, and other SaaS products
+              Founded <a href="/sametyme-light.html" className="text-gray-700 hover:text-gray-900 underline">SameTyme</a>, <a href="/easymilk-light.html" className="text-gray-700 hover:text-gray-900 underline">EasyMilk</a>, <a href="/zukzukone-light.html" className="text-gray-700 hover:text-gray-900 underline">ZukZukOne</a>, and other SaaS products
             </p>
           </div>
 

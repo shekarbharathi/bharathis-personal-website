@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/matrix-favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZukZukOne</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+    </style>
+  </head>
+  <body class="bg-white text-gray-800">
+    <div class="min-h-screen p-6 md:p-12">
+      <div class="max-w-2xl mx-auto">
+        <!-- Header -->
+        <div class="mb-10">
+          <p class="text-gray-500 mb-2">Side Hustles</p>
+          <h1 class="text-4xl font-bold text-gray-900 mb-3">ZukZukOne</h1>
+          <p class="text-xl text-gray-600">
+            A computer vision device that tracks your television's screen time.
+          </p>
+        </div>
+
+        <!-- Content Sections -->
+        <div class="space-y-6">
+          <div class="bg-gray-50 rounded-lg p-6">
+            <h2 class="text-2xl font-semibold text-gray-900 mb-3">What problem does ZukZukOne solve?</h2>
+            <div class="text-gray-700 leading-relaxed">
+              <p>Despite many advancements, quite a few modern television sets still do not offer an out of the box "screen time viewed" feature. On android TVs, many digital health apps do not work too. As a result, tracking "screen time" on television sets becomes tricky.</p>
+            </div>
+          </div>
+
+          <div class="bg-gray-50 rounded-lg p-6">
+            <h2 class="text-2xl font-semibold text-gray-900 mb-3">How does ZukZukOne solve the problem?</h2>
+            <div class="text-gray-700 leading-relaxed space-y-4">
+              <p>ZukZukOne is a simple computer vision application that runs on the edge. An arduino based micro-controller takes pictures of the television set every few seconds and runs a computer vision model locally to determine whether the television is "on" or "off". This information is then stored safely on a daily basis and the total screen time is computed.</p>
+
+              <div class="text-center">
+                <img src="/zukzukone-tvscreen.png" alt="ZukZukOne Screen Time Display" class="rounded-lg max-w-full h-auto mx-auto border border-gray-200" style="max-height: 400px;">
+                <p class="text-sm text-gray-500 mt-2 italic">Website showing screen time</p>
+              </div>
+
+              <div class="text-center">
+                <img src="/zukzukone-niclavision.jpeg" alt="Nicla Vision Device" class="rounded-lg max-w-full h-auto mx-auto border border-gray-200" style="max-height: 400px;">
+                <p class="text-sm text-gray-500 mt-2 italic">Nicla Vision powered by a 3.7V battery</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-gray-50 rounded-lg p-6">
+            <h2 class="text-2xl font-semibold text-gray-900 mb-3">What technologies were used to build ZukZukOne?</h2>
+            <div class="text-gray-700 leading-relaxed space-y-4">
+              <p>Arduino Nicla Vision, MobileNetV2 (open source CNN), NodeJs, SupaBase, Flutter. Special mention</p>
+              <p>1. to the folks at <a href="https://openmv.io/" target="_blank" rel="noopener noreferrer" class="text-gray-700 hover:text-gray-900 underline">OpenMV</a> for their support in getting Nicla Vision up and</p>
+              <p>2. to the folks at <a href="https://edgeimpulse.com/" target="_blank" rel="noopener noreferrer" class="text-gray-700 hover:text-gray-900 underline">EdgeImpulse</a> for providing a complete development infrastructure to train images on the edge and deploy a machine vision app</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="mt-12 pt-6 border-t border-gray-200 text-sm text-gray-500">
+          <a href="/" class="underline hover:text-gray-900 transition-colors">&larr; Back to home</a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
