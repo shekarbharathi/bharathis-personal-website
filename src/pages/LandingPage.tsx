@@ -61,7 +61,7 @@ const LandingPage: React.FC = () => {
               >
                 HowPayments
               </a>
-              and
+              {' '} and {' '}
               <a
                 href="https://bankstatz.com/"
                 target="_blank"
@@ -70,7 +70,7 @@ const LandingPage: React.FC = () => {
               >
                 BankStatz
               </a>
-              .
+              .{' '}
             </p>
           </div>
 
