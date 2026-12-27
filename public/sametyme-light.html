@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/matrix-favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SameTyme</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+    </style>
+  </head>
+  <body class="bg-white text-gray-800">
+    <div class="min-h-screen p-6 md:p-12">
+      <div class="max-w-2xl mx-auto">
+        <!-- Header -->
+        <div class="mb-10">
+          <p class="text-gray-500 mb-2">Side Hustles</p>
+          <h1 class="text-4xl font-bold text-gray-900 mb-3">SameTyme</h1>
+          <p class="text-xl text-gray-600">
+            A token-based queue management system for small clinics.
+          </p>
+        </div>
+
+        <!-- Content Sections -->
+        <div class="space-y-6">
+          <div class="bg-gray-50 rounded-lg p-6">
+            <h2 class="text-2xl font-semibold text-gray-900 mb-3">What problem did SameTyme solve?</h2>
+            <div class="text-gray-700 leading-relaxed space-y-4">
+              <p>SameTyme solved two problems:</p>
+              <div>
+                <p><strong>1. Patients visiting a consulting doctor (think of a small to mid sized clinic) always end up waiting in a queue (avg 60-120 minutes)</strong></p>
+                <p class="pl-4">(a) online appointment booking services (such as Practo.com) guarantee only an appointment, not actual fulfilment</p>
+                <p class="pl-4">(b) patients who walk in to a clinic often have no clue in advance how long they have to wait</p>
+              </div>
+              <div>
+                <p><strong>2. Consulting doctors offering online appointments had to constantly manage two queues of patients (thereby depending on an attendant):</strong></p>
+                <p class="pl-4">(a) patients who walked in directly for consultation</p>
+                <p class="pl-4">(b) patients who took online appointments for a specific time</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-gray-50 rounded-lg p-6">
+            <h2 class="text-2xl font-semibold text-gray-900 mb-3">How did SameTyme solve the problem?</h2>
+            <div class="text-gray-700 leading-relaxed space-y-4">
+              <p>SameTyme used a combination of hardware and software to offer a single queue for patients and the consulting doctor.</p>
+              <div>
+                <p><strong>For patients</strong></p>
+                <p>It did not matter whether a patient booked an appointment online or whether she walked straight in to a clinic: She always got a token number (not appointment time) indicating her sequence in the queue. The token number had an accompanying ETA. Patients who booked an appointment online got an SMS with the token number. Patients who walked in directly to a clinic could get a token at the push of a button. For all patients at the clinic, a large display indicated the current ongoing token.</p>
+              </div>
+
+              <div class="text-center">
+                <img src="/sametyme-token.jpeg" alt="SameTyme System Diagram" class="rounded-lg max-w-full h-auto mx-auto border border-gray-200" style="max-height: 400px;">
+                <p class="text-sm text-gray-500 mt-2 italic">Large display and token issuing system at a clinic.</p>
+              </div>
+
+              <div class="text-center">
+                <img src="/sametyme-token-print.jpeg" alt="SameTyme Token Sample" class="rounded-lg max-w-full h-auto mx-auto border border-gray-200" style="max-height: 400px;">
+                <p class="text-sm text-gray-500 mt-2 italic">Sample token issued to a walk in patient.</p>
+              </div>
+
+              <p>Patients who took online appointments got real time status updates as the queue moved. For example, if your token number was 5, you would get SMS updates as soon as the token number turned 3 and 4. Patients could also see the current live status of the queue online without having to wait at the clinic.</p>
+
+              <div>
+                <p><strong>For doctors</strong></p>
+                <p>A doctor had a small display and button adjacent to her table. The display indicated what the current token number is and what the last token number is. Pushing the button moved the queue up to the next token. A doctor no longer had to worry whether the patient took an online appointment or walked in. She simply managed the queue using the button.</p>
+              </div>
+
+              <div class="text-center">
+                <img src="/sametyme-doctor-display.jpeg" alt="SameTyme Doctor Display" class="rounded-lg max-w-full h-auto mx-auto border border-gray-200" style="max-height: 400px;">
+                <p class="text-sm text-gray-500 mt-2 italic">Small display next to a doctor's desk. This display indicates that the current token number is 2 and the last token number is 7.</p>
+              </div>
+
+              <p>
+                See the <a href="https://prezi.com/z8ueggzz750t/appointment-booking/" target="_blank" rel="noopener noreferrer" class="text-gray-700 hover:text-gray-900 underline">pitch doc</a> we used before all this was built out.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-gray-50 rounded-lg p-6">
+            <h2 class="text-2xl font-semibold text-gray-900 mb-3">What technologies were used to build SameTyme?</h2>
+            <div class="text-gray-700 leading-relaxed space-y-4">
+              <p>For the website and backend, we used AngularJS and NodeJS. We migrated from NodeJS to Scala as the number of appointments &amp; doctors increased. Firebase was the data store.</p>
+              <p>For the hardware, we used Arduino Uno with a bunch of shields: A WiFi shield from SparkFun, two Sector 7 display shields, buttons, a buzzer for sound (when the counter changes) and a thermal printer. We used Arduino Uno's in-built EEPROM memory as local storage. The Arduino Uno is certified for 100K writes, but in our experience we noticed writes up 250K working fine.</p>
+              <p>For the mobile app, we used the cross platform app development framework Ionic. For monitoring, we used uptime robot.</p>
+              <div class="text-center">
+                <img src="/arduino-setup.jpeg" alt="Arduino Setup" class="rounded-lg max-w-full h-auto mx-auto border border-gray-200" style="max-height: 400px;">
+                <p class="text-sm text-gray-500 mt-2 italic">What is inside the box!</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-gray-50 rounded-lg p-6">
+            <h2 class="text-2xl font-semibold text-gray-900 mb-3">Who worked on SameTyme?</h2>
+            <p class="text-gray-700 leading-relaxed">
+              Bharathi, <a href="https://www.linkedin.com/in/siva-gurusamy-sivanesan-13a44b6/" target="_blank" rel="noopener noreferrer" class="text-gray-700 hover:text-gray-900 underline">Siva</a> and <a href="https://www.linkedin.com/in/narayanaswaroop/" target="_blank" rel="noopener noreferrer" class="text-gray-700 hover:text-gray-900 underline">Swaroop</a>
+            </p>
+          </div>
+
+          <div class="bg-gray-50 rounded-lg p-6">
+            <h2 class="text-2xl font-semibold text-gray-900 mb-3">Did SameTyme scale?</h2>
+            <div class="text-gray-700 leading-relaxed space-y-4">
+              <p>No. SameTyme fulfilled 20K+ bookings between 3 doctors (2 in Bangalore and 1 in Hyderabad). Almost every patient who took an online appointment, and experienced real time updates, came back within a month to book another online appointment. Wish we had measured NPS scores!!</p>
+              <p>Out of six doctors we pitched to, four ended up placing orders. To some extent, this indicated a demand (at least amongst a few doctors).</p>
+              <p>We struggled to fulfil orders for the hardware and also maintain the hardware due to the lead time and man power involved. The lead time to get the hardware ready for each order was two weeks (one week for the parts to arrive and one week for us to assemble and setup).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="mt-12 pt-6 border-t border-gray-200 flex flex-col md:flex-row justify-between text-sm text-gray-500 gap-2">
+          <a href="/" class="underline hover:text-gray-900 transition-colors">← Back to home</a>
+          <a href="/sametyme.html" class="underline hover:text-gray-900 transition-colors">View Matrix version</a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
